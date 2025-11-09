@@ -1,0 +1,275 @@
+### Script de configuración inicial del módulo académico
+### Usar con REST Client de VSCode o Postman
+
+### Variables
+@baseUrl = http://localhost:3000
+@token =
+
+###############################################
+### 1. CREAR PROFESORES (usando /users con role PROFESOR)
+###############################################
+
+### Crear Profesor 1
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "cedula": "V10123456",
+  "firstName": "Luis",
+  "lastName": "Martínez",
+  "email": "luis.martinez@ucv.ve",
+  "username": "luis.martinez",
+  "password": "profesor123",
+  "role": "PROFESOR"
+}
+
+### Crear Profesor 2
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "cedula": "V11234567",
+  "firstName": "Carmen",
+  "lastName": "Díaz",
+  "email": "carmen.diaz@ucv.ve",
+  "username": "carmen.diaz",
+  "password": "profesor123",
+  "role": "PROFESOR"
+}
+
+### Crear Profesor 3
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "cedula": "V12345678",
+  "firstName": "Roberto",
+  "lastName": "Gutiérrez",
+  "email": "roberto.gutierrez@ucv.ve",
+  "username": "roberto.gutierrez",
+  "password": "profesor123",
+  "role": "PROFESOR"
+}
+
+###############################################
+### 2. CREAR MATERIAS (actualizar profesorId)
+###############################################
+
+### Crear Estadística I
+POST {{baseUrl}}/academico/materias
+Content-Type: application/json
+
+{
+  "codigo": "EST-101",
+  "nombre": "Estadística I",
+  "ciclo": "CicloBasico",
+  "semestre": 1,
+  "profesorId": "REEMPLAZAR-CON-UUID-PROFESOR"
+}
+
+### Crear Probabilidad I
+POST {{baseUrl}}/academico/materias
+Content-Type: application/json
+
+{
+  "codigo": "EST-201",
+  "nombre": "Probabilidad I",
+  "ciclo": "CicloBasico",
+  "semestre": 3,
+  "profesorId": "REEMPLAZAR-CON-UUID-PROFESOR"
+}
+
+### Crear Cálculo I
+POST {{baseUrl}}/academico/materias
+Content-Type: application/json
+
+{
+  "codigo": "MAT-101",
+  "nombre": "Cálculo I",
+  "ciclo": "CicloBasico",
+  "semestre": 1,
+  "profesorId": "REEMPLAZAR-CON-UUID-PROFESOR"
+}
+
+### Crear Métodos Estadísticos
+POST {{baseUrl}}/academico/materias
+Content-Type: application/json
+
+{
+  "codigo": "EST-301",
+  "nombre": "Métodos Estadísticos",
+  "ciclo": "CienciasEstadisticas",
+  "semestre": 6,
+  "profesorId": "REEMPLAZAR-CON-UUID-PROFESOR"
+}
+
+### Crear Matemáticas Actuariales
+POST {{baseUrl}}/academico/materias
+Content-Type: application/json
+
+{
+  "codigo": "ACT-301",
+  "nombre": "Matemáticas Actuariales I",
+  "ciclo": "CienciasActuariales",
+  "semestre": 6,
+  "profesorId": "REEMPLAZAR-CON-UUID-PROFESOR"
+}
+
+###############################################
+### 3. CREAR ESTUDIANTES (usando /users con role ESTUDIANTE)
+###############################################
+
+### Crear Estudiante 1
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "cedula": "V28123456",
+  "firstName": "Juan",
+  "lastName": "Pérez",
+  "email": "juan.perez@ucv.ve",
+  "username": "juan.perez",
+  "role": "ESTUDIANTE",
+  "semestre": 3,
+  "esDelegado": true,
+  "enRegimen": false
+}
+
+### Crear Estudiante 2
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "cedula": "V29234567",
+  "firstName": "María",
+  "lastName": "González",
+  "email": "maria.gonzalez@ucv.ve",
+  "username": "maria.gonzalez",
+  "role": "ESTUDIANTE",
+  "semestre": 5,
+  "esDelegado": false,
+  "enRegimen": false
+}
+
+### Crear Estudiante 3 (en régimen)
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "cedula": "V27345678",
+  "firstName": "Carlos",
+  "lastName": "Rodríguez",
+  "email": "carlos.rodriguez@ucv.ve",
+  "username": "carlos.rodriguez",
+  "role": "ESTUDIANTE",
+  "semestre": 2,
+  "esDelegado": false,
+  "enRegimen": true,
+  "tutorAsignado": "Prof. Luis Martínez"
+}
+
+###############################################
+### 4. AUTENTICACIÓN (usando /auth/login existente)
+###############################################
+
+### Login estudiante (solo con cédula como username)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "username": "V28123456"
+}
+
+### Login estudiante (con username)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "username": "juan.perez"
+}
+
+### Ver perfil (actualizar token arriba en variables)
+# Nota: usar endpoints de /users para ver perfil
+GET {{baseUrl}}/users
+x_header_access_token: {{token}}
+
+###############################################
+### 5. CREAR ENCUESTA
+###############################################
+
+### Ver materias pendientes de evaluación (solo las NO evaluadas)
+GET {{baseUrl}}/academico/materias/pendientes?semanaNumero=5&año=2024&periodoAcademico=2024-2
+x_header_access_token: {{token}}
+
+### Ver materias con estado (todas con flag yaEvaluada)
+GET {{baseUrl}}/academico/materias/con-estado?semanaNumero=5&año=2024&periodoAcademico=2024-2
+x_header_access_token: {{token}}
+
+### Verificar si ya llenó encuesta específica
+GET {{baseUrl}}/academico/encuestas/verificar?materiaId=REEMPLAZAR-UUID&semanaNumero=5&año=2024&periodoAcademico=2024-2
+x_header_access_token: {{token}}
+
+### Crear encuesta
+POST {{baseUrl}}/academico/encuestas
+x_header_access_token: {{token}}
+Content-Type: application/json
+
+{
+  "materiaId": "REEMPLAZAR-CON-UUID-MATERIA",
+  "semanaNumero": 5,
+  "año": 2024,
+  "periodoAcademico": "2024-2",
+  "profesorAsistio": true,
+  "clasesQueFalto": 0,
+  "dioPlanevaluacion": "ya_lo_dio",
+  "entregoNotas": "si",
+  "recuperoClase": "no_aplica",
+  "hizoCorrecciones": "si",
+  "denunciaComentario": "Excelente profesor, muy claro en las explicaciones",
+  "tutorAsignado": false,
+  "tutorAcompaño": null
+}
+
+###############################################
+### 6. CONSULTAR ESTADÍSTICAS
+###############################################
+
+### Ver estadísticas de un profesor
+GET {{baseUrl}}/academico/estadisticas/profesor/REEMPLAZAR-UUID
+x_header_access_token: {{token}}
+
+### Ver estadísticas de una materia
+GET {{baseUrl}}/academico/estadisticas/materia/REEMPLAZAR-UUID
+x_header_access_token: {{token}}
+
+### Ver ranking general
+GET {{baseUrl}}/academico/estadisticas/ranking
+x_header_access_token: {{token}}
+
+### Ver estadísticas por ciclo
+GET {{baseUrl}}/academico/estadisticas/ciclo/CicloBasico
+x_header_access_token: {{token}}
+
+###############################################
+### 7. CONSULTAS ADICIONALES
+###############################################
+
+### Listar todas las materias
+GET {{baseUrl}}/academico/materias
+x_header_access_token: {{token}}
+
+### Listar materias por ciclo
+GET {{baseUrl}}/academico/materias/ciclo/CicloBasico
+x_header_access_token: {{token}}
+
+### Ver mis encuestas
+GET {{baseUrl}}/academico/encuestas/mis-encuestas
+x_header_access_token: {{token}}
+
+### Listar todos los profesores (usuarios con role PROFESOR)
+GET {{baseUrl}}/users?role=PROFESOR
+x_header_access_token: {{token}}
+
+### Listar todos los estudiantes (usuarios con role ESTUDIANTE)
+GET {{baseUrl}}/users?role=ESTUDIANTE
+x_header_access_token: {{token}}

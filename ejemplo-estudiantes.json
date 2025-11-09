@@ -1,0 +1,53 @@
+[
+  {
+    "cedula": "V28123456",
+    "nombre": "Juan",
+    "apellido": "Pérez",
+    "email": "juan.perez@ucv.ve",
+    "telefono": "+584121234567",
+    "semestre": 3,
+    "esDelegado": true,
+    "enRegimen": false
+  },
+  {
+    "cedula": "V29234567",
+    "nombre": "María",
+    "apellido": "González",
+    "email": "maria.gonzalez@ucv.ve",
+    "telefono": "+584122345678",
+    "semestre": 5,
+    "esDelegado": false,
+    "enRegimen": false
+  },
+  {
+    "cedula": "V27345678",
+    "nombre": "Carlos",
+    "apellido": "Rodríguez",
+    "email": "carlos.rodriguez@ucv.ve",
+    "telefono": "+584123456789",
+    "semestre": 2,
+    "esDelegado": false,
+    "enRegimen": true,
+    "tutorAsignado": "Prof. Luis Martínez"
+  },
+  {
+    "cedula": "V28456789",
+    "nombre": "Ana",
+    "apellido": "Fernández",
+    "email": "ana.fernandez@ucv.ve",
+    "telefono": "+584124567890",
+    "semestre": 7,
+    "esDelegado": false,
+    "enRegimen": false
+  },
+  {
+    "cedula": "V26567890",
+    "nombre": "Pedro",
+    "apellido": "Sánchez",
+    "email": "pedro.sanchez@ucv.ve",
+    "telefono": "+584125678901",
+    "semestre": 0,
+    "esDelegado": false,
+    "enRegimen": false
+  }
+]
